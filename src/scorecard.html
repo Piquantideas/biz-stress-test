@@ -344,6 +344,8 @@ code { font-family: var(--f-mono); font-size: 0.85em; background: var(--teal-sof
   if (preset && PRESET[preset]) {
     var pre = INDUSTRIES.filter(function (g) { return g.pack === PRESET[preset]; })[0];
     if (pre) $("cat-" + INDUSTRIES.indexOf(pre)).click();
+    // Coming from a landing page that already asked the industry: jump to the next question.
+    if (pre) setTimeout(function () { var t = !$("sub-wrap").hidden ? $("sub-wrap") : $("other-wrap"); if (t && !t.hidden) t.scrollIntoView({ block: "center" }); }, 50);
   }
   // Everyone is recorded as an Owner. Testers can use a link with ?role=reviewer so their answers stay out of calibration.
   state.role = /[?&]role=reviewer\b/.test(location.search) ? "Reviewer" : "Owner";
